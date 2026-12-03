@@ -28,7 +28,7 @@ namespace StarCatalog.ViewModels
             var viewModel = new StarCatalogViewModel(_logic);
 
             // Начальный список загружается до того, как окно получит DataContext.
-            viewModel.LoadCommand.Execute(null);
+            viewModel.Load();
             return viewModel;
         }
     }

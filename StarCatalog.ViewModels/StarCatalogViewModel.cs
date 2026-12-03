@@ -8,6 +8,7 @@ using System.Globalization;
 using System.Windows.Input;
 using StarCatalog.Core;
 using StarCatalog.Shared;
+using Prism.Commands;
 
 namespace StarCatalog.ViewModels
 {
@@ -15,10 +16,10 @@ namespace StarCatalog.ViewModels
     public sealed class StarCatalogViewModel : ViewModelBase, ICatalogScreen
     {
         private readonly ILogic _logic;
-        private readonly RelayCommand _editCommand;
-        private readonly RelayCommand _saveCommand;
-        private readonly RelayCommand _cancelCommand;
-        private readonly RelayCommand _deleteCommand;
+        private readonly DelegateCommand _editCommand;
+        private readonly DelegateCommand _saveCommand;
+        private readonly DelegateCommand _cancelCommand;
+        private readonly DelegateCommand _deleteCommand;
 
         private EditableStarDto _selectedStar;
         private EditableStarDto _draft;
@@ -33,15 +34,16 @@ namespace StarCatalog.ViewModels
             _logic = logic ?? throw new ArgumentNullException(nameof(logic));
             FilterType = StarTypes[0];
 
-            LoadCommand = new RelayCommand(Load);
-            NewCommand = new RelayCommand(NewDraft);
-            FilterCommand = new RelayCommand(Filter);
-            AverageCommand = new RelayCommand(CalculateAverage);
+            LoadCommand = new DelegateCommand(Load);
+            NewCommand = new DelegateCommand(NewDraft);
+            FilterCommand = new DelegateCommand(Filter);
+            AverageCommand = new DelegateCommand(CalculateAverage);
 
-            _editCommand = new RelayCommand(EditSelected, () => SelectedStar != null);
-            _saveCommand = new RelayCommand(Save, () => Draft != null);
-            _cancelCommand = new RelayCommand(Cancel, () => Draft != null);
-            _deleteCommand = new RelayCommand(DeleteSelected, () => SelectedStar != null);
+            // Доступность кнопок зависит от выбора строки или наличия черновика.
+            _editCommand = new DelegateCommand(EditSelected, () => SelectedStar != null);
+            _saveCommand = new DelegateCommand(Save, () => Draft != null);
+            _cancelCommand = new DelegateCommand(Cancel, () => Draft != null);
+            _deleteCommand = new DelegateCommand(DeleteSelected, () => SelectedStar != null);
         }
 
         /// <inheritdoc />
@@ -61,8 +63,8 @@ namespace StarCatalog.ViewModels
 
                 _selectedStar = value;
                 Notify(nameof(SelectedStar));
-                _editCommand.Refresh();
-                _deleteCommand.Refresh();
+                _editCommand.RaiseCanExecuteChanged();
+                _deleteCommand.RaiseCanExecuteChanged();
             }
         }
 
@@ -74,8 +76,8 @@ namespace StarCatalog.ViewModels
             {
                 _draft = value;
                 Notify(nameof(Draft));
-                _saveCommand.Refresh();
-                _cancelCommand.Refresh();
+                _saveCommand.RaiseCanExecuteChanged();
+                _cancelCommand.RaiseCanExecuteChanged();
             }
         }
 
@@ -241,7 +243,10 @@ namespace StarCatalog.ViewModels
             RefreshAfterChange("Звезда удалена.");
         }
 
-        private void Load()
+        /// <summary>
+        /// Загружает полный список звёзд и обновляет состояние экрана.
+        /// </summary>
+        internal void Load()
         {
             ReadList(_logic.GetAllStars, "Загружен полный список.", "Не удалось загрузить список");
         }

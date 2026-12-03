@@ -11,5 +11,6 @@
 		<ProjectReference Include="..\StarCatalog.Core\StarCatalog.Core.csproj" />
 		<ProjectReference Include="..\StarCatalog.Model\StarCatalog.Model.csproj" />
 		<ProjectReference Include="..\StarCatalog.Shared\StarCatalog.Shared.csproj" />
+		<PackageReference Include="Prism.Core" Version="8.1.97" />
 	</ItemGroup>
 </Project>
