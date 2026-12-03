@@ -8,5 +8,8 @@
   <Project Path="StarCatalog.Model/StarCatalog.Model.csproj" Id="b84009f9-538b-48be-be8b-7126cb692680" />
   <Project Path="StarCatalog.Presenter/StarCatalog.Presenter.csproj" Id="5cb056e2-6fda-4912-b1b6-71ace0bfb989" />
   <Project Path="StarCatalog.Shared/StarCatalog.Shared.csproj" Id="81f2d6ef-fd28-4751-b764-f18e0220ec32" />
+  <Project Path="StarCatalog.ViewModels/StarCatalog.ViewModels.csproj" Id="da3d6ecc-013a-4d8d-923f-4559e92960bf" />
   <Project Path="StarCatalog.WinFormsApp/StarCatalog.WinFormsApp.csproj" Id="70d381f5-038d-4658-b259-6e88f04a7339" />
+  <Project Path="StarCatalog.WpfLauncher/StarCatalog.WpfLauncher.csproj" Id="cd751a6e-346b-4a88-b664-990b2be6ceba" />
+  <Project Path="StarCatalog.WpfView/StarCatalog.WpfView.csproj" Id="b4565754-6b62-4e34-80e1-401751c51d55" />
 </Solution>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<OutputType>Library</OutputType>
+		<RootNamespace>StarCatalog.ViewModels</RootNamespace>
+		<AssemblyName>StarCatalog.ViewModels</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\StarCatalog.Core\StarCatalog.Core.csproj" />
+		<ProjectReference Include="..\StarCatalog.Model\StarCatalog.Model.csproj" />
+		<ProjectReference Include="..\StarCatalog.Shared\StarCatalog.Shared.csproj" />
+	</ItemGroup>
+</Project>

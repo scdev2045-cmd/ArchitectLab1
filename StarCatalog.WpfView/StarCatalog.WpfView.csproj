@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<OutputType>Library</OutputType>
+		<RootNamespace>StarCatalog.WpfView</RootNamespace>
+		<AssemblyName>StarCatalog.WpfView</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\StarCatalog.Shared\StarCatalog.Shared.csproj" />
+	</ItemGroup>
+</Project>

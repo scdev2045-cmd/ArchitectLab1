@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<UseWPF>true</UseWPF>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>StarCatalog.WpfLauncher</RootNamespace>
+		<AssemblyName>StarCatalog.WpfLauncher</AssemblyName>
+		<AppConfig>App.config</AppConfig>
+		<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\StarCatalog.Core\StarCatalog.Core.csproj" />
+		<ProjectReference Include="..\StarCatalog.Shared\StarCatalog.Shared.csproj" />
+		<ProjectReference Include="..\StarCatalog.ViewModels\StarCatalog.ViewModels.csproj" />
+		<ProjectReference Include="..\StarCatalog.WpfView\StarCatalog.WpfView.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Ninject" Version="3.3.6" />
+		<PackageReference Include="EntityFramework" Version="6.5.2" />
+	</ItemGroup>
+</Project>
