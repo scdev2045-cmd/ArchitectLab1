@@ -8,5 +8,6 @@ namespace StarCatalog.WpfView
     /// <summary>Базовое окно представлений WPF.</summary>
     public class ViewBase : Window
     {
+
     }
 }

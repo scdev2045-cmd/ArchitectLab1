@@ -17,7 +17,7 @@ namespace StarCatalog.WpfView
                 throw new ArgumentNullException(nameof(screen));
             }
 
-            // Выбор окна задаётся явным методом; поиск типов не нужен.
+
             var window = new CatalogWindow();
             window.DataContext = screen;
             return window;

@@ -39,7 +39,6 @@ namespace StarCatalog.ViewModels
             FilterCommand = new DelegateCommand(Filter);
             AverageCommand = new DelegateCommand(CalculateAverage);
 
-            // Доступность кнопок зависит от выбора строки или наличия черновика.
             _editCommand = new DelegateCommand(EditSelected, () => SelectedStar != null);
             _saveCommand = new DelegateCommand(Save, () => Draft != null);
             _cancelCommand = new DelegateCommand(Cancel, () => Draft != null);
@@ -143,7 +142,6 @@ namespace StarCatalog.ViewModels
         {
             try
             {
-                // Берём актуальную запись по Id, а не редактируем строку таблицы.
                 Star star = _logic.FindById(SelectedStar.Id);
                 if (star == null)
                 {
@@ -162,7 +160,6 @@ namespace StarCatalog.ViewModels
 
         private void Cancel()
         {
-            // Отбрасываем копию, не записывая ничего в хранилище.
             Draft = null;
             Status = "Редактирование отменено.";
         }
@@ -172,7 +169,7 @@ namespace StarCatalog.ViewModels
             EditableStarDto draft = Draft;
             double radius;
 
-            // Разбираем ввод; правила предметной области остаются в ILogic.
+
             if (!double.TryParse(draft.RadiusText, NumberStyles.Float,
                 CultureInfo.CurrentCulture, out radius))
             {
@@ -265,7 +262,6 @@ namespace StarCatalog.ViewModels
 
         private void RefreshAfterChange(string success)
         {
-            // Повторное чтение — отдельный шаг: сбой чтения не отменяет запись.
             ReadList(_logic.GetAllStars, success,
                 success + " Не удалось обновить список; нажмите «Все звёзды»");
         }
@@ -283,7 +279,7 @@ namespace StarCatalog.ViewModels
                 return;
             }
 
-            // Сначала готовим DTO, затем заменяем содержимое привязанного списка.
+
             var rows = new List<EditableStarDto>();
             foreach (Star star in source)
             {

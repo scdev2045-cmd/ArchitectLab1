@@ -69,7 +69,7 @@ namespace StarCatalog.Shared
                 return;
             }
 
-            // Сначала меняем значение, затем сообщаем привязке об изменении.
+
             field = value;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

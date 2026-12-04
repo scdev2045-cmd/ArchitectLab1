@@ -26,7 +26,6 @@ namespace StarCatalog.WpfLauncher
 
             try
             {
-                // Используем прежние привязки ЛР №3, включая Singleton-репозиторий.
                 _kernel = new StandardKernel(new SimpleConfigModule());
                 ILogic logic = _kernel.Get<ILogic>();
 
