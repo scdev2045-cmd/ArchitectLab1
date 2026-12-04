@@ -11,14 +11,19 @@ using StarCatalog.Shared;
 using StarCatalog.ViewModels;
 using StarCatalog.WpfView;
 
+
 namespace StarCatalog.WpfLauncher
 {
-    /// <summary>Собирает зависимости и запускает приложение WPF.</summary>
+    /// <summary>
+    /// Запускает WPF-приложение и управляет временем жизни менеджера ViewModel.
+    /// </summary>
     public partial class App : Application
     {
-        private IKernel _kernel;
+        private ViewModelManager _viewModels;
 
-        /// <summary>Создаёт ViewModel и только после неё — главное окно.</summary>
+        /// <summary>
+        /// Сначала подготавливает модель представления, затем открывает главное окно.
+        /// </summary>
         /// <param name="e">Аргументы запуска WPF.</param>
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -26,11 +31,8 @@ namespace StarCatalog.WpfLauncher
 
             try
             {
-                _kernel = new StandardKernel(new SimpleConfigModule());
-                ILogic logic = _kernel.Get<ILogic>();
-
-                var viewModels = new ViewModelManager(logic);
-                ICatalogScreen screen = viewModels.CreateCatalog();
+                _viewModels = new ViewModelManager();
+                ICatalogScreen screen = _viewModels.CreateCatalog();
 
                 var views = new ViewManager();
                 MainWindow = views.CreateCatalogWindow(screen);
@@ -38,17 +40,23 @@ namespace StarCatalog.WpfLauncher
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.GetBaseException().Message, "Ошибка запуска",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    ex.GetBaseException().Message,
+                    "Ошибка запуска",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+
                 Shutdown(1);
             }
         }
 
-        /// <summary>Освобождает контейнер при завершении работы приложения.</summary>
+        /// <summary>
+        /// Освобождает менеджер и его зависимости при завершении работы.
+        /// </summary>
         /// <param name="e">Аргументы завершения WPF.</param>
         protected override void OnExit(ExitEventArgs e)
         {
-            _kernel?.Dispose();
+            _viewModels?.Dispose();
             base.OnExit(e);
         }
     }

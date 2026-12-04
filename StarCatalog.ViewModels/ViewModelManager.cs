@@ -5,30 +5,53 @@ using System.Text;
 using System.Threading.Tasks;
 using StarCatalog.Core;
 using StarCatalog.Shared;
+using Ninject;
 
 namespace StarCatalog.ViewModels
 {
-    /// <summary>Создаёт и подготавливает модели представления приложения.</summary>
-    public sealed class ViewModelManager
+    /// <summary>
+    /// Создаёт модели представления и управляет их общими зависимостями.
+    /// </summary>
+    public sealed class ViewModelManager : IDisposable
     {
+        private readonly IKernel _kernel;
         private readonly ILogic _logic;
 
-        /// <summary>Получает бизнес-логику для создаваемых ViewModel.</summary>
-        /// <param name="logic">Контракт бизнес-логики каталога.</param>
-        /// <exception cref="ArgumentNullException">Параметр logic равен null.</exception>
-        public ViewModelManager(ILogic logic)
+        /// <summary>
+        /// Создаёт контейнер и получает бизнес-логику по существующей регистрации.
+        /// </summary>
+        public ViewModelManager()
         {
-            _logic = logic ?? throw new ArgumentNullException(nameof(logic));
+            _kernel = new StandardKernel(new SimpleConfigModule());
+
+            try
+            {
+                _logic = _kernel.Get<ILogic>();
+            }
+            catch
+            {
+                _kernel.Dispose();
+                throw;
+            }
         }
 
-        /// <summary>Создаёт ViewModel каталога до создания окна.</summary>
-        /// <returns>Готовая модель экрана.</returns>
+        /// <summary>
+        /// Создаёт модель представления каталога и загружает начальные данные.
+        /// </summary>
+        /// <returns>Подготовленная модель экрана каталога.</returns>
         public ICatalogScreen CreateCatalog()
         {
             var viewModel = new StarCatalogViewModel(_logic);
-
             viewModel.Load();
             return viewModel;
+        }
+
+        /// <summary>
+        /// Освобождает контейнер и управляемые им зависимости.
+        /// </summary>
+        public void Dispose()
+        {
+            _kernel.Dispose();
         }
     }
 }

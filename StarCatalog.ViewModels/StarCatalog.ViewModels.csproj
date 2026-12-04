@@ -12,5 +12,6 @@
 		<ProjectReference Include="..\StarCatalog.Model\StarCatalog.Model.csproj" />
 		<ProjectReference Include="..\StarCatalog.Shared\StarCatalog.Shared.csproj" />
 		<PackageReference Include="Prism.Core" Version="8.1.97" />
+		<PackageReference Include="Ninject" Version="3.3.6" />
 	</ItemGroup>
 </Project>
